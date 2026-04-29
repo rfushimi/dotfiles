@@ -5,6 +5,9 @@
   "files.hotExit": "onExitAndWindowClose",
 
   // === Window Behavior ===
+  // Keep "Draftbox" in the title so the Hammerspoon Cmd+7 hotkey can find
+  // this profile's window reliably (no Dock flash path).
+  "window.title": "${activeEditorShort}${separator}Draftbox",
   "window.restoreWindows": "all",
   "workbench.startupEditor": "none",
   "workbench.tips.enabled": false,

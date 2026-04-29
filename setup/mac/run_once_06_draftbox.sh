@@ -78,7 +78,7 @@ try:
     for p in d.get('userDataProfiles', []):
         if p.get('name') == 'Draftbox':
             print(p.get('location', ''))
-            return
+            break
 except Exception:
     pass
 PY
