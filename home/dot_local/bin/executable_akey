@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# akey - bootstrap personal SSH key from Bitwarden vault
+# Idempotent: skips if ~/.ssh/akey already exists.
+
+set -euo pipefail
+
+if [[ -f $HOME/.ssh/akey ]]; then
+  echo "akey already installed at ~/.ssh/akey"
+  exit 0
+fi
+
+if ! command -v bw >/dev/null 2>&1; then
+  echo "Error: bitwarden-cli (bw) not in PATH" >&2
+  exit 1
+fi
+if ! command -v jq >/dev/null 2>&1; then
+  echo "Error: jq not in PATH" >&2
+  exit 1
+fi
+
+bw login fushimi.ryohei@gmail.com
+BW_SESSION=$(bw unlock --raw)
+export BW_SESSION
+KEY=$(bw get item akey | jq -r '.notes')
+if [ -n "$KEY" ]; then
+  mkdir -p "$HOME/.ssh"
+  echo "$KEY" > "$HOME/.ssh/akey"
+  chmod 600 "$HOME/.ssh/akey"
+  echo "SSH key installed to $HOME/.ssh/akey"
+else
+  echo "Error: empty key returned" >&2
+  exit 1
+fi

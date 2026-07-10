@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Edit this chezmoi repository using a natural-language instruction.
+
+set -euo pipefail
+
+repo="${HOME}/dev/dotfiles"
+
+if [[ $# -eq 0 ]]; then
+  echo 'Usage: dotfiles <instruction>' >&2
+  exit 1
+fi
+
+instruction="$*"
+system_prompt="You are editing a chezmoi dotfiles repository.
+Keep the source state under home/ declarative and cross-platform.
+Do not apply changes to the home directory. After editing, run static checks
+and chezmoi apply --dry-run --verbose, then summarize the changes."
+
+cd "$repo"
+if command -v claude >/dev/null 2>&1; then
+  exec claude -p --allowedTools 'Read,Edit,Write,Glob,Grep,Bash' \
+    --append-system-prompt "$system_prompt" "$instruction"
+elif command -v gemini >/dev/null 2>&1; then
+  exec gemini -p "$system_prompt
+
+User instruction: $instruction"
+else
+  echo "Error: neither claude nor gemini is installed" >&2
+  exit 1
+fi

@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+# LaunchAgent definitions are managed by chezmoi. Reload only known labels.
+for label in local.cal-sync local.planner.svelte-dev local.tmux.main com.suumo.pipeline \
+             com.cloudflare.studio-tunnel com.comfy.clip-server com.ttyd.studio-term \
+             jp.coopdeli.remind; do
+  plist="$HOME/Library/LaunchAgents/$label.plist"
+  [ -f "$plist" ] || continue
+  plutil -lint "$plist" >/dev/null
+  launchctl bootout "gui/$(id -u)/$label" >/dev/null 2>&1 || true
+  if ! launchctl bootstrap "gui/$(id -u)" "$plist"; then
+    # launchd can briefly retain a service after bootout.
+    sleep 1
+    launchctl bootstrap "gui/$(id -u)" "$plist"
+  fi
+done
+{{- end }}

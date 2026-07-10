@@ -1,0 +1,15 @@
+{{- $host := .chezmoi.hostname -}}
+{{- if not (has $host (list "mac-studio" "macbookair" "wsl-ubuntu" "proxmox")) -}}
+{{-   fail (printf "unsupported host: %s" $host) -}}
+{{- end -}}
+sourceDir = "{{ .chezmoi.sourceDir }}"
+mode = "file"
+remove = false
+
+[git]
+autoAdd = false
+autoCommit = false
+autoPush = false
+
+[diff]
+exclude = ["scripts"]

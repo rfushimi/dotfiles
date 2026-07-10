@@ -1,0 +1,19 @@
+{{- $host := .chezmoi.hostname }}
+{{- if not (has $host (list "mac-studio" "macbookair" "wsl-ubuntu" "proxmox")) }}
+{{-   fail (printf "unsupported host: %s" $host) }}
+{{- end }}
+
+.chezmoidata
+.chezmoitemplates
+.config/tmux/plugins
+
+{{- if ne .chezmoi.os "darwin" }}
+Library
+.hammerspoon
+.config/ghostty
+.config/karabiner
+{{- end }}
+
+{{- if ne $host "wsl-ubuntu" }}
+.config/wsl
+{{- end }}

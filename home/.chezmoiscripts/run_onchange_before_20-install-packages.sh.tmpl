@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+# package manifest: {{ includeTemplate "Brewfile" . | sha256sum }}
+{{- if eq .chezmoi.os "darwin" }}
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+cat >"$tmp" <<'BREWFILE'
+{{ includeTemplate "Brewfile" . }}
+BREWFILE
+brew bundle check --no-upgrade --file="$tmp" >/dev/null 2>&1 || \
+  brew bundle install --no-upgrade --file="$tmp"
+{{- else }}
+sudo apt-get update
+for package in \
+  bat build-essential curl direnv fd-find ffmpeg fzf gh giflib-tools git git-lfs \
+  golang-go hyperfine imagemagick jq mosh pandoc pass podman python3 restic \
+  ripgrep ruby scrcpy sqlite3 syncthing taskwarrior tmux tree unzip vim \
+  wakeonlan wget yt-dlp zoxide zsh; do
+  if apt-cache show "$package" >/dev/null 2>&1; then
+    sudo apt-get install -y "$package"
+  else
+    echo "warning: $package is unavailable from this host's apt repositories" >&2
+  fi
+done
+mkdir -p "$HOME/.local/bin"
+if ! command -v bat >/dev/null 2>&1 && command -v batcat >/dev/null 2>&1; then
+  ln -sf "$(command -v batcat)" "$HOME/.local/bin/bat"
+fi
+if ! command -v fd >/dev/null 2>&1 && command -v fdfind >/dev/null 2>&1; then
+  ln -sf "$(command -v fdfind)" "$HOME/.local/bin/fd"
+fi
+{{- end }}

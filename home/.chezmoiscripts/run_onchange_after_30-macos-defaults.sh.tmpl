@@ -1,0 +1,81 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+set -eu
+
+write() { domain=$1; key=$2; type=$3; value=$4; defaults write "$domain" "$key" "-$type" "$value"; }
+
+write NSGlobalDomain AppleInterfaceStyle string Dark
+write NSGlobalDomain AppleShowAllExtensions bool true
+write NSGlobalDomain AppleShowScrollBars string Automatic
+write NSGlobalDomain InitialKeyRepeat int 15
+write NSGlobalDomain KeyRepeat int 1
+write NSGlobalDomain com.apple.keyboard.fnState bool true
+write NSGlobalDomain AppleMeasurementUnits string Centimeters
+write NSGlobalDomain AppleMetricUnits bool true
+write NSGlobalDomain AppleTemperatureUnit string Celsius
+write NSGlobalDomain AppleICUForce24HourTime bool true
+write NSGlobalDomain NSAutomaticCapitalizationEnabled bool true
+write NSGlobalDomain NSAutomaticDashSubstitutionEnabled bool true
+write NSGlobalDomain NSAutomaticPeriodSubstitutionEnabled bool true
+write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled bool true
+write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled bool true
+write NSGlobalDomain AppleEnableSwipeNavigateWithScrolls bool false
+write NSGlobalDomain _HIHideMenuBar bool false
+write NSGlobalDomain com.apple.swipescrolldirection bool false
+write NSGlobalDomain com.apple.sound.beep.feedback int 0
+write NSGlobalDomain com.apple.sound.beep.volume float 0.5018402
+write NSGlobalDomain com.apple.springing.delay float 0.5
+write NSGlobalDomain com.apple.springing.enabled bool true
+write NSGlobalDomain com.apple.trackpad.forceClick bool true
+write NSGlobalDomain com.apple.trackpad.scaling float 3.0
+write NSGlobalDomain NSStatusItemSpacing int 10
+write NSGlobalDomain NSStatusItemSelectionPadding int 4
+write NSGlobalDomain AppleMiniaturizeOnDoubleClick bool false
+write NSGlobalDomain com.apple.mouse.scaling float 1.0
+
+write com.apple.finder AppleShowAllExtensions bool true
+write com.apple.finder FXPreferredViewStyle string clmv
+write com.apple.finder QuitMenuItem bool true
+write com.apple.screencapture show-thumbnail bool false
+write com.apple.menuextra.clock Show24Hour bool true
+write com.apple.menuextra.clock ShowDayOfWeek bool true
+write com.apple.menuextra.clock ShowDate int 0
+write com.apple.menuextra.clock ShowSeconds bool false
+write com.apple.AppleMultitouchTrackpad Clicking bool true
+write com.apple.AppleMultitouchTrackpad TrackpadRightClick bool true
+write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerDrag bool false
+write com.apple.WindowManager GloballyEnabled bool false
+write com.apple.WindowManager AppWindowGroupingBehavior bool true
+write com.apple.WindowManager AutoHide bool false
+write com.apple.WindowManager EnableTiledWindowMargins bool false
+write com.apple.WindowManager StandardHideDesktopIcons bool true
+write com.apple.WindowManager HideDesktop bool true
+write com.apple.WindowManager StageManagerHideWidgets bool false
+write com.apple.WindowManager StandardHideWidgets bool false
+write com.apple.desktopservices DSDontWriteNetworkStores bool true
+write com.apple.AdLib allowApplePersonalizedAdvertising bool false
+
+write com.googlecode.iterm2 PrefsCustomFolder string "$HOME/.config/iterm2"
+write com.googlecode.iterm2 LoadPrefsFromCustomFolder bool true
+
+# Dock preferences only. Dock items are intentionally unmanaged.
+write com.apple.dock orientation string left
+write com.apple.dock tilesize int 37
+write com.apple.dock largesize int 128
+write com.apple.dock autohide bool false
+write com.apple.dock magnification bool false
+write com.apple.dock wvous-bl-corner int 1
+write com.apple.dock wvous-bl-modifier int 1048576
+write com.apple.dock wvous-br-corner int 10
+write com.apple.dock wvous-br-modifier int 0
+write com.apple.dock wvous-tr-corner int 1
+write com.apple.dock wvous-tr-modifier int 1048576
+
+current_computer=$(/usr/sbin/scutil --get ComputerName 2>/dev/null || true)
+if [ "$current_computer" != "{{ .chezmoi.hostname }}" ]; then
+  echo "Hostname differs. Run manually:"
+  echo "  sudo scutil --set ComputerName '{{ .chezmoi.hostname }}'"
+  echo "  sudo scutil --set HostName '{{ .chezmoi.hostname }}'"
+  echo "  sudo scutil --set LocalHostName '{{ .chezmoi.hostname }}'"
+fi
+{{- end }}

@@ -1,0 +1,13 @@
+# Only known files from previous configurations are listed here. Removal is
+# disabled by default in chezmoi.toml and must be explicitly reviewed with
+# `chezmoi apply --dry-run --verbose --remove` first.
+{{- if eq .chezmoi.os "darwin" }}
+.config/direnv/lib/hm-nix-direnv.sh
+.config/git/config
+.zsh/plugins/fast-syntax-highlighting
+.zsh/plugins/fzf-tab
+.zsh/plugins/zsh-autopair
+.zsh/plugins/zsh-you-should-use
+.zsh/plugins
+Applications/Home Manager Apps
+{{- end }}

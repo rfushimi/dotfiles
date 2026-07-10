@@ -1,18 +1,27 @@
-# Setup
+# dotfiles
 
-### Mac
+Cross-platform personal configuration managed by chezmoi.
 
-```bash
-mkdir -p .bin
-sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/.bin init --apply rfushimi
+Supported hosts:
+
+- `mac-studio`
+- `macbookair`
+- `wsl-ubuntu`
+- `proxmox`
+
+## Bootstrap
+
+```sh
+sh -c "$(curl -fsLS get.chezmoi.io)" -- init rfushimi
+chezmoi apply --dry-run --verbose
+chezmoi apply
 ```
 
-### Linux
+## Update
 
-```bash
-mkdir -p .bin
-apt update && \
-  apt install -y curl git zsh && \
-  chsh -s /usr/bin/zsh && \
-  sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/.bin init --apply rfushimi
+```sh
+chezmoi update
 ```
+
+Design and migration details are in `docs/`. Nix removal is manual-only and is
+never performed by chezmoi.

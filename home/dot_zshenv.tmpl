@@ -1,0 +1,26 @@
+export LC_CTYPE=ja_JP.UTF-8
+export LC_MESSAGES=en_US.UTF-8
+export UV_PYTHON=3.11
+export EDITOR=vim
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export BUN_INSTALL="$HOME/.bun"
+export DENO_INSTALL="$HOME/.deno"
+
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$HOME/.bin"
+  "$HOME/.cargo/bin"
+  "$PNPM_HOME"
+  "$BUN_INSTALL/bin"
+  "$DENO_INSTALL/bin"
+  "$HOME/.local/share/google-cloud-sdk/bin"
+  $path
+)
+
+{{- if eq .chezmoi.hostname "wsl-ubuntu" }}
+export CUDA_HOME=/usr/local/cuda
+path=("$CUDA_HOME/bin" $path)
+{{- end }}
+
+export PATH

@@ -1,0 +1,35 @@
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=1000000
+SAVEHIST=1000000
+
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_ALL_DUPS EXTENDED_HISTORY
+setopt HIST_IGNORE_SPACE HIST_REDUCE_BLANKS INC_APPEND_HISTORY
+setopt EXTENDED_GLOB GLOB_DOTS NUMERIC_GLOB_SORT
+setopt AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_MINUS AUTO_CD CORRECT
+cdpath=(~ ~/dev)
+
+autoload -Uz compinit
+compinit -C -d "$HOME/.zcompdump"
+
+for plugin in \
+  /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh \
+  /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh \
+  /opt/homebrew/share/zsh-autopair/autopair.zsh \
+  /opt/homebrew/share/zsh-you-should-use/you-should-use.plugin.zsh; do
+  [[ -r "$plugin" ]] && source "$plugin"
+done
+
+source "$HOME/.config/zsh/aliases.zsh"
+source "$HOME/.config/zsh/functions.zsh"
+source "$HOME/.config/zsh/integrations.zsh"
+
+zstyle ':completion:*' menu no
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza --tree --level=2 --color=always --icons $realpath 2>/dev/null'
+zstyle ':fzf-tab:*' switch-group '<' '>'
+
+eval "$(starship init zsh)"
+eval "$(atuin init zsh --disable-up-arrow)"
+eval "$(carapace _carapace zsh)"
+eval "$(zoxide init zsh)"
+eval "$(direnv hook zsh)"
+[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/fzf/fzf.zsh" ] && source "${XDG_CONFIG_HOME:-$HOME/.config}/fzf/fzf.zsh"

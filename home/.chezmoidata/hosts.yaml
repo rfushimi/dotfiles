@@ -1,0 +1,17 @@
+hosts:
+  mac-studio:
+    platform: darwin
+    profile: desktop
+    starshipColor: "bold blue"
+  macbookair:
+    platform: darwin
+    profile: laptop
+    starshipColor: "bold magenta"
+  wsl-ubuntu:
+    platform: linux
+    profile: wsl
+    starshipColor: "bold cyan"
+  proxmox:
+    platform: linux
+    profile: server
+    starshipColor: "bold cyan"

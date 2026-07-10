@@ -1,0 +1,5 @@
+git_protocol: https
+prompt: enabled
+version: "1"
+aliases:
+  co: pr checkout
