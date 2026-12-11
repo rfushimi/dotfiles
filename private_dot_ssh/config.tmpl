@@ -52,17 +52,23 @@ Host wsl
     # kex algorithms; pin to curve25519 until the host is upgraded.
     KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
 
-# mac-studio: attach the `main` tmux session.
+# mac-studio: raw shell, no tmux.
+Host mac-studio
+    User ryohei
+    #HostName 192.168.0.230
+    HostName 100.103.57.57
+    IdentityFile ~/.ssh/akey
+
+# mac-studio-tmux: attach the `main` tmux session.
 # When launched from iTerm2, use tmux control mode (-CC) for native
 # pane integration. From every other terminal (Ghostty, Linux, corp
 # mac) fall back to a plain attach. The Match block comes first so
 # its RemoteCommand wins over the Host default when it matches.
-Match host mac-studio exec "test \"$TERM_PROGRAM\" = iTerm.app || test \"$LC_TERMINAL\" = iTerm2"
+Match host mac-studio-tmux exec "test \"$TERM_PROGRAM\" = iTerm.app || test \"$LC_TERMINAL\" = iTerm2"
     RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
 
-Host mac-studio
+Host mac-studio-tmux
     User ryohei
-    #HostName 192.168.0.230
     HostName 100.103.57.57
     IdentityFile ~/.ssh/akey
     RequestTTY yes
@@ -77,12 +83,6 @@ Host mac-studio-cc
     IdentityFile ~/.ssh/akey
     RequestTTY yes
     RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
-
-# Raw shell, no tmux — for scp-like or diagnostic sessions.
-Host mac-studio-no-tmux
-    User ryohei
-    HostName 100.103.57.57
-    IdentityFile ~/.ssh/akey
 
 Host truenas
     HostName 100.87.39.43
