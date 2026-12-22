@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>{{ .chezmoi.homeDir }}</string>
+		<key>COMFYUI_URL</key>
+		<string>http://127.0.0.1:8189</string>
+		<key>COMFYUI_MODELS_DIR</key>
+		<string>/Volumes/M4T/comfyui-models</string>
+		<key>PORT</key>
+		<string>19090</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>local.comfy-sidecar</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/mise</string>
+		<string>exec</string>
+		<string>-C</string>
+		<string>{{ .chezmoi.homeDir }}/dev/comfy-sidecar</string>
+		<string>--</string>
+		<string>node</string>
+		<string>dist/index.js</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/comfy-sidecar.log</string>
+	<key>StandardOutPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/comfy-sidecar.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>WorkingDirectory</key>
+	<string>{{ .chezmoi.homeDir }}/dev/comfy-sidecar</string>
+</dict>
+</plist>

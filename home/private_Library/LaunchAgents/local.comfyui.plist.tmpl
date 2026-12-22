@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>{{ .chezmoi.homeDir }}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>HOME</key>
+		<string>{{ .chezmoi.homeDir }}</string>
+	</dict>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>Label</key>
+	<string>local.comfyui</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/mise</string>
+		<string>exec</string>
+		<string>-C</string>
+		<string>{{ .chezmoi.homeDir }}/dev/comfyui-local</string>
+		<string>--</string>
+		<string>uv</string>
+		<string>run</string>
+		<string>python</string>
+		<string>main.py</string>
+		<string>--listen</string>
+		<string>0.0.0.0</string>
+		<string>--port</string>
+		<string>8189</string>
+		<string>--disable-auto-launch</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/comfyui.log</string>
+	<key>StandardOutPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/comfyui.log</string>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>WorkingDirectory</key>
+	<string>{{ .chezmoi.homeDir }}/dev/comfyui-local</string>
+</dict>
+</plist>

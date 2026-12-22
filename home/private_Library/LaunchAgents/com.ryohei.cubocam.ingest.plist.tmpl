@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ryohei.cubocam.ingest</string>
+
+    <!-- babylog run: 30 分ごとに
+           1. CuboAI の録画から 10 秒おきのコマを取る (進行中の 6 時間ブロックも録画済みのところまで)
+           2. 終わったブロックを動画 (timelapses/) にする
+           3. コマと動画を babylog.db に登録し、1 分に 1 枚を LM Studio の画像モデルで判定
+           4. 動画に入って 24 時間たった JPEG を消す
+         前の回が終わっていなければ launchd は重ねて起動しない。
+         Python はファイアウォールで受信を許可したものに固定している (bin/babylog 内)。 -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{ .chezmoi.homeDir }}/dev/cuboai/cubocam/bin/babylog</string>
+        <string>run</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>{{ .chezmoi.homeDir }}/dev/cuboai/cubocam</string>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Minute</key><integer>5</integer></dict>
+        <dict><key>Minute</key><integer>35</integer></dict>
+    </array>
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>StandardOutPath</key>
+    <string>{{ .chezmoi.homeDir }}/Library/Logs/cubocam/ingest.log</string>
+    <key>StandardErrorPath</key>
+    <string>{{ .chezmoi.homeDir }}/Library/Logs/cubocam/ingest.log</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>{{ .chezmoi.homeDir }}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin</string>
+    </dict>
+</dict>
+</plist>

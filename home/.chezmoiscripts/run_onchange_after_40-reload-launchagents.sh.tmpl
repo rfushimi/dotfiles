@@ -1,18 +1,31 @@
 {{- if eq .chezmoi.hostname "mac-studio" -}}
 #!/bin/sh
 set -eu
-# LaunchAgent definitions are managed by chezmoi. Reload only known labels.
-for label in local.cal-sync local.planner.svelte-dev local.tmux.main com.suumo.pipeline \
-             com.cloudflare.studio-tunnel com.comfy.clip-server com.rfushimi.tool-origin \
-             jp.coopdeli.remind; do
+# Validate all managed LaunchAgents and reload core ones on change.
+# Core service hashes:
+{{- range $name := list
+  "com.cloudflare.studio-tunnel.plist.tmpl"
+  "com.cloudflare.studio2-tunnel.plist.tmpl"
+  "com.rfushimi.tool-origin.plist.tmpl"
+  "com.suumo.pipeline.plist.tmpl"
+  "jp.coopdeli.remind.plist.tmpl"
+  "local.laelaps.plist.tmpl"
+  "local.planner.svelte-dev.plist.tmpl"
+  "local.tmux.main.plist.tmpl"
+}}
+# {{ $name }}: {{ include (joinPath "private_Library/LaunchAgents" $name) | sha256sum }}
+{{- end }}
+for label in local.planner.svelte-dev local.tmux.main com.suumo.pipeline \
+             com.cloudflare.studio-tunnel com.cloudflare.studio2-tunnel \
+             com.rfushimi.tool-origin jp.coopdeli.remind local.laelaps; do
   plist="$HOME/Library/LaunchAgents/$label.plist"
   [ -f "$plist" ] || continue
   plutil -lint "$plist" >/dev/null
   launchctl bootout "gui/$(id -u)/$label" >/dev/null 2>&1 || true
-  if ! launchctl bootstrap "gui/$(id -u)" "$plist"; then
-    # launchd can briefly retain a service after bootout.
+  if ! launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null; then
     sleep 1
-    launchctl bootstrap "gui/$(id -u)" "$plist"
+    launchctl bootstrap "gui/$(id -u)" "$plist" 2>/dev/null || \
+      echo "warning: could not bootstrap $label" >&2
   fi
 done
 {{- end }}

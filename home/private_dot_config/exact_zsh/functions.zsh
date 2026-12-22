@@ -52,6 +52,10 @@ update-dotfiles() {
   )
 }
 
+ud() {
+  update-dotfiles "$@" && chezmoi apply && source ~/.zshrc
+}
+
 c() {
   local cols sep history_db opener
   cols=$((COLUMNS / 3)); sep='{::}'

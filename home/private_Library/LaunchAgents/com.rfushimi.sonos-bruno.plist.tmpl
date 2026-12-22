@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.rfushimi.sonos-bruno</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>{{ .chezmoi.homeDir }}/dev/sonos-bruno/.venv/bin/python</string>
+		<string>{{ .chezmoi.homeDir }}/dev/sonos-bruno/sonos_bruno.py</string>
+		<string>tick</string>
+	</array>
+	<key>StandardErrorPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/sonos-bruno/tick.log</string>
+	<key>StandardOutPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/sonos-bruno/tick.log</string>
+	<key>StartCalendarInterval</key>
+	<dict/>
+	<key>WorkingDirectory</key>
+	<string>{{ .chezmoi.homeDir }}/dev/sonos-bruno</string>
+</dict>
+</plist>

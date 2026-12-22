@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aaryy.shelf-ocr</string>
+  <!-- varlock reads SHELF_OCR_API_KEY from pass via .env.schema in WorkingDirectory. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/opt/homebrew/bin/varlock</string>
+    <string>run</string>
+    <string>--</string>
+    <string>/opt/homebrew/bin/python3</string>
+    <string>{{ .chezmoi.homeDir }}/dev/shelf/tools/ocr-server/server.py</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>{{ .chezmoi.homeDir }}/dev/shelf/tools/ocr-server</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>PYTHONUNBUFFERED</key>
+    <string>1</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>{{ .chezmoi.homeDir }}/.local/share/shelf-ocr.log</string>
+  <key>StandardErrorPath</key>
+  <string>{{ .chezmoi.homeDir }}/.local/share/shelf-ocr.log</string>
+</dict>
+</plist>

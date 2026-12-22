@@ -61,7 +61,9 @@ cask "font-open-sans"
 cask "ghostty"
 cask "google-chrome"
 cask "hammerspoon"
+{{- if ne .chezmoi.hostname "mac-studio" }}
 cask "karabiner-elements"
+{{- end }}
 cask "lm-studio"
 cask "maccy"
 cask "menumeters"

@@ -17,12 +17,12 @@ sync_tree() {
 
 # Binary application assets remain outside the source-state root so chezmoi
 # never interprets their names as attributes.
-sync_tree "$repo_root/dot_utils/api" "$HOME/.utils/api"
-sync_tree "$repo_root/dot_utils/iterm" "$HOME/.utils/iterm"
-sync_tree "$repo_root/dot_utils/services/IME" "$HOME/Library/Services/IME"
-sync_tree "$repo_root/dot_utils/services/Translate to English (Gemini).workflow" \
+sync_tree "$repo_root/assets/utils/api" "$HOME/.utils/api"
+sync_tree "$repo_root/assets/utils/iterm" "$HOME/.utils/iterm"
+sync_tree "$repo_root/assets/utils/services/IME" "$HOME/Library/Services/IME"
+sync_tree "$repo_root/assets/utils/services/Translate to English (Gemini).workflow" \
   "$HOME/Library/Services/Translate to English (Gemini).workflow"
 
-stats_source="$repo_root/private_dot_config/stats/Stats.plist"
+stats_source="$repo_root/assets/stats/Stats.plist"
 if [ -f "$stats_source" ]; then defaults import eu.exelban.Stats "$stats_source"; fi
 {{- end }}

@@ -1,51 +1,35 @@
-# GEMINI.md: fushimi's Dotfiles (Chezmoi Managed)
+# CLAUDE.md
 
-This directory (`~/.local/share/chezmoi`) contains the source files for fushimi's personal dotfiles, managed by `chezmoi`.
+Guidance for coding agents working in this dotfiles repository.
 
-**CRITICAL: NEVER edit files directly in the home directory (e.g., `~/.zshrc`). ALWAYS edit the source files within this directory and then apply the changes.**
+## Repository Architecture
 
-## Workflow
+- **Manager**: chezmoi (`.chezmoiroot = home`). All managed target files live under `home/`.
+- **Binary / non-template assets**: `assets/` (`iterm2/`, `stats/`, `utils/`), synced on macOS by `home/.chezmoiscripts/run_after_70-sync-macos-assets.sh.tmpl`.
+- **Supported hosts**: `mac-studio`, `macbookair`, `ryohei-macbookair`, `wsl-ubuntu`, `proxmox` (defined in `home/.chezmoidata/hosts.yaml` and validated in `home/.chezmoi.toml.tmpl` / `home/.chezmoiignore`).
+- **Secrets**: Managed in `pass` (`~/.password-store`, synced via git) and consumed via `varlock`. Never store secrets in this repository.
+- **Corporate config**: Deliberately out of scope.
 
-1.  **Edit:** Modify the source files in `~/.local/share/chezmoi/`.
-2.  **Apply:** Run `chezmoi apply` to deploy the changes to the home directory.
+## Key Paths under `home/`
 
-## Key Conventions & File Naming
+- `home/dot_zshenv.tmpl`, `home/dot_zshrc`: Zsh core setup (Homebrew zsh plugins, `starship`, `mise`, `atuin`, `carapace`, `zoxide`, `direnv`).
+- `home/private_dot_config/exact_zsh/`: `aliases.zsh`, `functions.zsh` (`update-dotfiles`, `ud`, `tunnel`, `tm`, etc.), `integrations.zsh`.
+- `home/private_dot_ssh/`: `config.tmpl` (Tailscale MagicDNS; `mac-studio` is raw shell, `mac-studio-tmux` / `mac-studio-cc` attach tmux) and `private_authorized_keys`.
+- `home/private_Library/LaunchAgents/`: `mac-studio`-only LaunchAgents (ignored on other hosts via `home/.chezmoiignore`).
+- `home/.chezmoitemplates/Brewfile`: Single source of truth for macOS Homebrew packages and casks (`karabiner-elements` excluded on `mac-studio`).
+- `home/.chezmoiscripts/`: Idempotent setup scripts (`10-install-homebrew`, `20-install-packages`, `30-macos-defaults`, `40-reload-launchagents` [mac-studio only], `50-tmux-plugins`, `60-install-standalone-tools`, `70-sync-macos-assets`).
 
-*   **`dot_` prefix:** Files/directories starting with `dot_` will have the `.` prefix in the home directory (e.g., `dot_zshrc` -> `~/.zshrc`).
-*   **`.tmpl` suffix:** These files are Go templates. They are processed by `chezmoi` to generate the final file, allowing for OS or host-specific configurations using conditions like `{{ if eq .chezmoi.os "darwin" }}`.
-*   **`private_` prefix:** Files/directories starting with `private_` will have their permissions set to `0600` (read/write only by owner).
-*   **`executable_` prefix:** Files starting with `executable_` will have the execute bit set. These are typically scripts placed in `~/bin`.
-*   **`run_once_` prefix (in `setup/`):** Scripts in the `setup/` directories with this prefix are run only once when `chezmoi init` or `chezmoi apply` is first run.
-*   **`run_` prefix (in `setup/`):** Scripts in the `setup/` directories with this prefix are run every time `chezmoi apply` is executed.
+## Common Commands
 
-## Directory Structure
+```sh
+chezmoi diff
+chezmoi apply --dry-run --verbose
+chezmoi apply
+chezmoi verify --exclude=scripts
+ud   # sync dotfiles + ~/sd + pass, then chezmoi apply + reload zsh
+```
 
-*   `dot_bin/`: Contains executable scripts that will be linked into `~/bin`.
-*   `dot_gemini/`: Configuration for Gemini.
-*   `dot_hammerspoon/`: Hammerspoon configuration for macOS window management and shortcuts.
-*   `dot_utils/`: Utility scripts, including Python scripts for interacting with LLMs.
-*   `dot_zsh/`: Zsh configuration.
-    *   `imports.sh`: Sources all `.sh` files in `dot_zsh/zshrc/`.
-    *   `zshrc/`: Modular Zsh configuration files (aliases, paths, settings, etc.).
-*   `private_dot_config/`: Application configurations (alacritty, starship, brewfile, etc.).
-*   `private_dot_ssh/`: SSH configuration.
-*   `setup/`: Installation and setup scripts for different environments (common, mac, wsl, corp-mac).
-*   `dot_zshrc`: Main entry point for Zsh configuration.
-*   `dot_bashrc.tmpl`: Main entry point for Bash configuration.
-*   `dot_gitconfig.tmpl`: Git configuration.
+## Development Environment Preferences
 
-
-## Making Changes (LLM Guidelines)
-
-*   **Zsh:** Most changes will go into one of the files in `dot_zsh/zshrc/` (e.g., `10_path.sh` for PATH, `40_alias.sh` for aliases).
-*   **Bash:** Edit `dot_bashrc.tmpl`.
-*   **Git:** Edit `dot_gitconfig.tmpl`.
-*   **New Scripts:** Add to `dot_bin/` with `executable_` prefix.
-
-## Common Tasks
-
-*   **Add an alias (Zsh):** Add to `dot_zsh/zshrc/40_alias.sh`.
-*   **Add to PATH (Zsh):** Add to `dot_zsh/zshrc/10_path.sh`.
-*   **Install software:** Add to the appropriate `setup/` script (e.g., `setup/mac/run_once_brew.sh`).
-
-Remember to run `chezmoi apply` after making changes.
+- **Python**: Always use `uv` (`uv run`, `uv add`, `uv sync`). Never use `pip` or `virtualenv` directly.
+- **JavaScript / Node**: Always use `pnpm` (`pnpm install`, `pnpm dev`, `pnpm build`). Never use `npm` or `yarn`.

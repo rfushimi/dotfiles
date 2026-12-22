@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.ryohei.open-webui</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/varlock</string>
+		<string>run</string>
+		<string>--</string>
+		<string>{{ .chezmoi.homeDir }}/dev/openwebui-setup/start.sh</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<!-- Seeds only: webui.db wins once a key exists. Real settings live in apply.py. -->
+		<key>DATA_DIR</key>
+		<string>{{ .chezmoi.homeDir }}/.open-webui</string>
+		<key>ENABLE_OLLAMA_API</key>
+		<string>false</string>
+		<key>WEB_SEARCH_ENGINE</key>
+		<string>exa</string>
+		<key>PATH</key>
+		<string>{{ .chezmoi.homeDir }}/.local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>{{ .chezmoi.homeDir }}/.open-webui</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/open-webui.log</string>
+	<key>StandardErrorPath</key>
+	<string>{{ .chezmoi.homeDir }}/Library/Logs/open-webui.log</string>
+</dict>
+</plist>

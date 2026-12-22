@@ -1,3 +1,0 @@
-# ~/.bash_profile - login shell configuration
-# Source .bashrc for interactive settings
-[[ -f ~/.bashrc ]] && source ~/.bashrc

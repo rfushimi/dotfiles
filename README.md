@@ -1,11 +1,11 @@
 # dotfiles
 
-Cross-platform personal configuration managed by chezmoi.
+Cross-platform personal configuration managed by chezmoi (`.chezmoiroot = home`).
 
 Supported hosts:
 
 - `mac-studio`
-- `macbookair`
+- `macbookair` / `ryohei-macbookair`
 - `wsl-ubuntu`
 - `proxmox`
 
@@ -20,8 +20,5 @@ chezmoi apply
 ## Update
 
 ```sh
-chezmoi update
+ud            # sync dotfiles, ~/sd, pass -> chezmoi apply -> reload zsh
 ```
-
-Design and migration details are in `docs/`. Nix removal is manual-only and is
-never performed by chezmoi.

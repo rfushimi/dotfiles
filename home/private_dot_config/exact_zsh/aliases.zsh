@@ -1,7 +1,6 @@
 alias reload='source ~/.zshrc'
 alias sz='source ~/.zshrc'
 alias zs='source ~/.zshrc'
-alias ud='chezmoi update'
 alias g='git'
 alias ga='git add'
 alias gs='git status'
