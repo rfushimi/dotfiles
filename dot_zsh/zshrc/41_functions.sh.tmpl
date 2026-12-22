@@ -118,3 +118,55 @@ g3() {
         return 1
     fi
 }
+
+# Usage:
+#   tunnel 6789
+#   tunnel 6789 mac-studio
+#   tunnel 8888:6789
+#   tunnel 8888:6789 mac-studio
+#
+# Meaning:
+#   tunnel 6789
+#     local localhost:6789 -> mac-studio localhost:6789
+#
+#   tunnel 8888:6789
+#     local localhost:8888 -> mac-studio localhost:6789
+
+tunnel() {
+  local spec="$1"
+  local host="${2:-mac-studio}"
+
+  if [[ -z "$spec" ]]; then
+    echo "Usage: tunnel <port|local_port:remote_port> [ssh_host]" >&2
+    echo "Example: tunnel 6789" >&2
+    echo "Example: tunnel 8888:6789 mac-studio" >&2
+    return 2
+  fi
+
+  local local_port remote_port
+
+  if [[ "$spec" == *:* ]]; then
+    local_port="${spec%%:*}"
+    remote_port="${spec##*:}"
+  else
+    local_port="$spec"
+    remote_port="$spec"
+  fi
+
+  if ! [[ "$local_port" =~ '^[0-9]+$' && "$remote_port" =~ '^[0-9]+$' ]]; then
+    echo "Invalid port spec: $spec" >&2
+    echo "Expected: 6789 or 8888:6789" >&2
+    return 2
+  fi
+
+  echo "Forwarding:"
+  echo "  local  http://localhost:${local_port}"
+  echo "  remote ${host}:localhost:${remote_port}"
+  echo
+  echo "Press Ctrl-C to stop."
+
+  ssh \
+    -N \
+    -L "127.0.0.1:${local_port}:127.0.0.1:${remote_port}" \
+    "$host"
+}

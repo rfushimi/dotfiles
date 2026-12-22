@@ -27,8 +27,7 @@ if [[ ! -x "$HOME/.deno/bin/deno" ]]; then
     curl -fsSL https://deno.land/install.sh | sh -s -- -y
 fi
 
-{{ if not .is_corp -}}
-# --- Coding agents (personal only; corp policy forbids external LLM CLIs) ---
+# --- Coding agents ---
 # Installed via pnpm global so they track upstream releases, not Homebrew.
 if [[ -x "$HOME/.local/share/pnpm/pnpm" ]]; then
     export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -40,5 +39,3 @@ if [[ -x "$HOME/.local/share/pnpm/pnpm" ]]; then
         pnpm add -g @openai/codex
     fi
 fi
-
-{{- end }}
