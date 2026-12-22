@@ -1,6 +1,6 @@
 export LC_CTYPE=ja_JP.UTF-8
 export LC_MESSAGES=en_US.UTF-8
-export UV_PYTHON=3.11
+unset UV_PYTHON
 export EDITOR=vim
 export PNPM_HOME="$HOME/.local/share/pnpm"
 export BUN_INSTALL="$HOME/.bun"
@@ -12,11 +12,32 @@ path=(
   "$HOME/.bin"
   "$HOME/.cargo/bin"
   "$PNPM_HOME"
+  "$PNPM_HOME/bin"
   "$BUN_INSTALL/bin"
   "$DENO_INSTALL/bin"
   "$HOME/.local/share/google-cloud-sdk/bin"
+{{- if eq .chezmoi.os "darwin" }}
+  "/opt/homebrew/opt/ruby/bin"
+  "/opt/homebrew/bin"
+  "/opt/homebrew/sbin"
+{{- end }}
   $path
 )
+
+[ -d "$HOME/.lmstudio/bin" ] && path+=("$HOME/.lmstudio/bin")
+[ -d "$HOME/.jetski/jetski/bin" ] && path=("$HOME/.jetski/jetski/bin" $path)
+[ -d "$HOME/.antigravity/antigravity/bin" ] && path=("$HOME/.antigravity/antigravity/bin" $path)
+
+export ANDROID_HOME="$HOME/Android/Sdk"
+if [ -d "$ANDROID_HOME" ]; then
+  path+=(
+    "$ANDROID_HOME/platform-tools"
+    "$ANDROID_HOME/cmdline-tools/latest/bin"
+    "$ANDROID_HOME/tools"
+    "$ANDROID_HOME/tools/bin"
+  )
+  export ANDROID_ADB="$ANDROID_HOME/platform-tools/adb"
+fi
 
 {{- if eq .chezmoi.hostname "wsl-ubuntu" }}
 export CUDA_HOME=/usr/local/cuda
@@ -24,3 +45,9 @@ path=("$CUDA_HOME/bin" $path)
 {{- end }}
 
 export PATH
+
+# Unlock login keychain once per SSH session (password from pass).
+if [[ -n "${SSH_CONNECTION:-}" && -z "${_KEYCHAIN_UNLOCK_TRIED:-}" && -x "$HOME/.bin/ssh-keychain-unlock" ]]; then
+  export _KEYCHAIN_UNLOCK_TRIED=1
+  "$HOME/.bin/ssh-keychain-unlock"
+fi

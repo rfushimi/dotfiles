@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>Label</key><string>com.ttyd.studio-term</string>
-<key>ProgramArguments</key><array><string>/opt/homebrew/bin/ttyd</string><string>-p</string><string>7681</string><string>-W</string><string>-I</string><string>{{ .chezmoi.homeDir }}/.local/share/ttyd/index.html</string><string>-t</string><string>enableSixel=true</string><string>tmux</string><string>new-session</string><string>-A</string><string>-s</string><string>studio</string><string>-t</string><string>main</string></array>
-<key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>WorkingDirectory</key><string>{{ .chezmoi.homeDir }}</string>
-<key>EnvironmentVariables</key><dict><key>HOME</key><string>{{ .chezmoi.homeDir }}</string><key>SHELL</key><string>/bin/zsh</string><key>LANG</key><string>en_US.UTF-8</string><key>LC_ALL</key><string>en_US.UTF-8</string><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
-<key>StandardOutPath</key><string>{{ .chezmoi.homeDir }}/.local/share/ttyd.log</string><key>StandardErrorPath</key><string>{{ .chezmoi.homeDir }}/.local/share/ttyd.log</string></dict></plist>

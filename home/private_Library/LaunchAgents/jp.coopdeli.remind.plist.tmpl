@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict><key>Label</key><string>jp.coopdeli.remind</string>
-<key>ProgramArguments</key><array><string>/bin/zsh</string><string>-lc</string><string>cd {{ .chezmoi.homeDir }}/dev/corp-deli &amp;&amp; /opt/homebrew/bin/varlock run -- /opt/homebrew/bin/node cli/dist/index.js remind</string></array>
+<key>ProgramArguments</key><array><string>/opt/homebrew/bin/mise</string><string>exec</string><string>-C</string><string>{{ .chezmoi.homeDir }}/dev/coop-deli</string><string>--</string><string>/opt/homebrew/bin/varlock</string><string>run</string><string>--</string><string>node</string><string>cli/dist/index.js</string><string>remind</string></array>
+<key>WorkingDirectory</key><string>{{ .chezmoi.homeDir }}/dev/coop-deli</string>
 <key>StartCalendarInterval</key><array><dict><key>Weekday</key><integer>0</integer><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict><dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>21</integer><key>Minute</key><integer>0</integer></dict></array>
 <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict><key>StandardOutPath</key><string>/tmp/coopdeli-remind.log</string><key>StandardErrorPath</key><string>/tmp/coopdeli-remind.err</string></dict></plist>

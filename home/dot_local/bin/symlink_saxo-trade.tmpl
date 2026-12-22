@@ -1,0 +1,3 @@
+{{- /* Skill CLI from ~/dev/skills. Renders empty (no link) on hosts without that checkout. */ -}}
+{{- $target := joinPath .chezmoi.homeDir "dev/skills/saxobank/saxo-trade" -}}
+{{- if stat $target }}{{ $target }}{{ end -}}

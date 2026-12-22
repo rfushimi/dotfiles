@@ -42,7 +42,6 @@ packages:
     - ruby
     - scrcpy
     - sesh
-    - ttyd
   linux:
     - build-essential
     - curl

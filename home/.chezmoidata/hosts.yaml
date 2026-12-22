@@ -7,6 +7,10 @@ hosts:
     platform: darwin
     profile: laptop
     starshipColor: "bold magenta"
+  ryohei-macbookair:
+    platform: darwin
+    profile: laptop
+    starshipColor: "bold magenta"
   wsl-ubuntu:
     platform: linux
     profile: wsl

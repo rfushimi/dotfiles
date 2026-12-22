@@ -1,5 +1,5 @@
 {{- $host := .chezmoi.hostname }}
-{{- if not (has $host (list "mac-studio" "macbookair" "wsl-ubuntu" "proxmox")) }}
+{{- if not (has $host (list "mac-studio" "macbookair" "ryohei-macbookair" "wsl-ubuntu" "proxmox")) }}
 {{-   fail (printf "unsupported host: %s" $host) }}
 {{- end }}
 
@@ -12,6 +12,11 @@ Library
 .hammerspoon
 .config/ghostty
 .config/karabiner
+{{- end }}
+
+{{- if ne $host "mac-studio" }}
+Library/LaunchAgents
+.bin/ssh-keychain-unlock
 {{- end }}
 
 {{- if ne $host "wsl-ubuntu" }}

@@ -5,6 +5,7 @@ repo_root=$(dirname "{{ .chezmoi.sourceDir }}")
 
 sync_tree() {
   source=$1 target=$2
+  [ -e "$source" ] || return 0
   mkdir -p "$(dirname "$target")"
   if [ ! -e "$target" ] || \
      find "$target" -type l -lname '/nix/store/*' -print -quit 2>/dev/null | grep -q . || \

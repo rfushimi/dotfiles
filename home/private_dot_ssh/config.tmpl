@@ -1,0 +1,80 @@
+Host *
+    TCPKeepAlive no
+    ServerAliveInterval 60
+    ServerAliveCountMax 500
+    ControlMaster auto
+    ControlPath ~/.ssh/master-%r@%h-%p
+    ControlPersist 72h
+
+Host source.developers.google.com github.com
+    IdentityFile ~/.ssh/id_ed25519
+
+# Tailscale hosts use MagicDNS names so address changes require no edits.
+Host proxmox
+    HostName proxmox.tail15d5e.ts.net
+    User root
+    IdentityFile ~/.ssh/akey
+
+Host m100
+    HostName m100.tail15d5e.ts.net
+    User ryohei
+    IdentityFile ~/.ssh/akey
+
+Host windows
+    HostName 100.124.160.83
+    User ryohei
+    Port 22
+    IdentityFile ~/.ssh/akey
+
+Host wsl
+    HostName w100-wsl.tail15d5e.ts.net
+    User ryohei
+    IdentityFile ~/.ssh/akey
+    # This WSL host does not negotiate the newer PQ KEX algorithms.
+    KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org
+
+Host truenas
+    HostName truenas.tail15d5e.ts.net
+    IdentityFile ~/.ssh/akey
+
+Host router
+    HostName 100.78.36.73
+    User root
+    Port 22
+
+# mac-studio: raw shell, no tmux.
+# mac-studio-tmux: attach the `main` tmux session (iTerm2 uses -CC).
+Match host mac-studio-tmux exec "test \"$TERM_PROGRAM\" = iTerm.app || test \"$LC_TERMINAL\" = iTerm2"
+    RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
+
+Host mac-studio-tmux
+    RemoteCommand /opt/homebrew/bin/tmux new -A -D -s main
+
+Host mac-studio-cc
+    RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
+
+Host mac-studio-tmux mac-studio-cc
+    RequestTTY yes
+
+Host mac-studio mac-studio-tmux mac-studio-cc mac-studio-no-tmux
+    HostName mac-studio.tail15d5e.ts.net
+    User ryohei
+    IdentityFile ~/.ssh/akey
+
+# Legacy Mac Studio keeps the same tmux alias conventions.
+Match host mac-studio-legacy-tmux exec "test \"$TERM_PROGRAM\" = iTerm.app || test \"$LC_TERMINAL\" = iTerm2"
+    RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
+
+Host mac-studio-legacy-tmux
+    RemoteCommand /opt/homebrew/bin/tmux new -A -D -s main
+
+Host mac-studio-legacy-cc
+    RemoteCommand /opt/homebrew/bin/tmux -CC new -A -D -s main
+
+Host mac-studio-legacy-tmux mac-studio-legacy-cc
+    RequestTTY yes
+
+Host mac-studio-legacy mac-studio-legacy-tmux mac-studio-legacy-cc mac-studio-legacy-no-tmux
+    HostName mac-studio-legacy.tail15d5e.ts.net
+    User ryohei
+    IdentityFile ~/.ssh/akey

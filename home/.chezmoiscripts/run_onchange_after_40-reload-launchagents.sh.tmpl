@@ -1,9 +1,9 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- if eq .chezmoi.hostname "mac-studio" -}}
 #!/bin/sh
 set -eu
 # LaunchAgent definitions are managed by chezmoi. Reload only known labels.
 for label in local.cal-sync local.planner.svelte-dev local.tmux.main com.suumo.pipeline \
-             com.cloudflare.studio-tunnel com.comfy.clip-server com.ttyd.studio-term \
+             com.cloudflare.studio-tunnel com.comfy.clip-server com.rfushimi.tool-origin \
              jp.coopdeli.remind; do
   plist="$HOME/Library/LaunchAgents/$label.plist"
   [ -f "$plist" ] || continue

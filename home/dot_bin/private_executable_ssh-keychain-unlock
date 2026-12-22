@@ -1,0 +1,23 @@
+#!/bin/zsh
+# Unlock the login keychain for this SSH security session using the
+# password stored in pass (dev/mac-studio/login-password).
+# Never prompts: if the gpg key is not cached, it fails silently.
+
+# Non-interactive SSH shells don't have Homebrew on PATH.
+export PATH="/opt/homebrew/bin:$PATH"
+
+KC="$HOME/Library/Keychains/login.keychain-db"
+ENTRY="dev/mac-studio/login-password"
+
+# Already unlocked in this session -> nothing to do.
+security show-keychain-info "$KC" >/dev/null 2>&1 && exit 0
+
+# --pinentry-mode error: never pop pinentry-mac from a non-interactive shell.
+pw=$(PASSWORD_STORE_GPG_OPTS="--pinentry-mode error" \
+  pass show "$ENTRY" 2>/dev/null | head -n1) || exit 1
+[[ -n "$pw" ]] || exit 1
+
+security unlock-keychain -p "$pw" "$KC" >/dev/null 2>&1
+rc=$?
+unset pw
+exit $rc
