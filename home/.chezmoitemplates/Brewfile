@@ -35,6 +35,9 @@ brew "scrcpy"
 brew "sesh"
 brew "starship"
 brew "syncthing"
+{{- if eq .chezmoi.hostname "mac-studio" }}
+brew "tailscale"
+{{- end }}
 brew "task"
 brew "tmux"
 brew "tree"
