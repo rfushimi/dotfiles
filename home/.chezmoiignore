@@ -17,6 +17,7 @@ Library
 {{- if ne $host "mac-studio" }}
 Library/LaunchAgents
 .bin/ssh-keychain-unlock
+.local/bin/memory-watch
 {{- end }}
 
 {{- if ne $host "wsl-ubuntu" }}

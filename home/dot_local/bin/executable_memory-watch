@@ -1,0 +1,58 @@
+#!/usr/bin/python3
+"""Send a LINE message when mac-studio stays short of memory.
+
+Run every minute by LaunchAgent com.ryohei.memory-watch. On 2026-12-23 the compressor held
+13-22 GB for 40 minutes before the Mac panicked, so a sustained 15 GB is worth a warning.
+Usage: memory-watch [--test]   (--test sends one message regardless of the state)
+"""
+import json, os, re, subprocess, sys, time
+
+COMPRESSOR_GB = 15      # physical memory held by the compressor
+CONSECUTIVE = 3         # minutes in a row before warning
+COOLDOWN = 60 * 60      # seconds between warnings
+STATE = os.path.expanduser("~/Library/Caches/memory-watch.json")
+NOTIFY = os.path.expanduser("~/.local/bin/line-notify")
+
+
+def run(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=30).stdout
+
+
+def compressor_gb():
+    out = run("/usr/bin/vm_stat")
+    page = int(re.search(r"page size of (\d+)", out).group(1))
+    return int(re.search(r"occupied by compressor:\s+(\d+)", out).group(1)) * page / 2**30
+
+
+def top_processes(n=3):
+    rows = run("/usr/bin/top", "-l", "1", "-o", "mem", "-n", str(n), "-stats", "pid,mem").splitlines()[-n:]
+    names = []
+    for row in rows:
+        pid, mem = row.split()[:2]
+        path = run("/bin/ps", "-o", "comm=", "-p", pid).strip()
+        app = re.search(r"/([^/]+)\.app/", path)
+        names.append(f"{app.group(1) if app and 'Python' not in path else os.path.basename(path)} {mem.rstrip('+-')}")
+    return "、".join(names)
+
+
+def main():
+    test = "--test" in sys.argv
+    try:
+        state = json.load(open(STATE))
+    except (OSError, ValueError):
+        state = {}
+    gb = compressor_gb()
+    critical = run("/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level").strip() == "4"
+    state["count"] = state.get("count", 0) + 1 if gb >= COMPRESSOR_GB or critical else 0
+    due = state["count"] >= CONSECUTIVE and time.time() - state.get("sent", 0) > COOLDOWN
+    if test or due:
+        text = (f"{'[テスト] ' if test else ''}mac-studio のメモリ{'監視' if test else 'が逼迫しています'}"
+                f"（圧縮 {gb:.0f}GB / 警告 {COMPRESSOR_GB}GB）\n使用量の多い順: {top_processes()}")
+        r = subprocess.run([NOTIFY, text], capture_output=True, text=True, timeout=60)
+        print(time.strftime("%F %T"), "sent" if r.returncode == 0 else f"failed: {r.stderr[-300:]}", text, flush=True)
+        if r.returncode == 0 and not test:
+            state["sent"] = time.time()
+    json.dump(state, open(STATE, "w"))
+
+
+main()
